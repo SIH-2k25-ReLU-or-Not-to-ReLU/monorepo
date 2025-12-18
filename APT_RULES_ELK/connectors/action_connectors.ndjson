@@ -1,0 +1,7 @@
+{"id":"connector-001","name":"action_0","description":"Default action connector for privilege escalation alerts","type":"connector","connector_type_id":".index","config":{"index":"apt-detection-alerts","executionTimeField":"@timestamp"}}
+{"id":"connector-004","name":"action_0","description":"General purpose action connector for routing alerts","type":"connector","connector_type_id":".index","config":{"index":"security-alerts","executionTimeField":"@timestamp"}}
+{"id":"connector-005","name":"action_0","description":"Action connector for exfiltration alerts","type":"connector","connector_type_id":".server-log","config":{"logLevel":"warn"}}
+{"id":"connector-008","name":"action_0","description":"Default action connector for vulnerability scanning alerts","type":"connector","connector_type_id":".index","config":{"index":"vulnerability-scan-alerts","executionTimeField":"@timestamp"}}
+{"id":"connector-012","name":"action_0","description":"Action connector for reconnaissance alerts","type":"connector","connector_type_id":".index","config":{"index":"recon-alerts","executionTimeField":"@timestamp"}}
+{"id":"connector-013","name":"action_0","description":"Persistence attack action connector","type":"connector","connector_type_id":".index","config":{"index":"persistence-alerts","executionTimeField":"@timestamp"}}
+{"id":"connector-016","name":"action_0","description":"ICMP alert action connector","type":"connector","connector_type_id":".index","config":{"index":"icmp-alerts","executionTimeField":"@timestamp"}}

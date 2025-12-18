@@ -1,0 +1,5 @@
+{"id":"connector-007","name":"{{rule.name}}","description":"Dynamic connector using rule name as identifier","type":"connector","connector_type_id":".index","config":{"index":"apt-alerts-{{rule.id}}","executionTimeField":"@timestamp"}}
+{"id":"connector-009","name":"{{context.source.winlog.event_data.Image}}","description":"Dynamic connector based on process image path","type":"connector","connector_type_id":".index","config":{"index":"process-alerts","executionTimeField":"@timestamp"}}
+{"id":"connector-010","name":"{{rule.name}}","description":"Rule-based dynamic connector","type":"connector","connector_type_id":".server-log","config":{}}
+{"id":"connector-011","name":"{{context.source.winlog.event_data.User}}","description":"User-based dynamic connector for tracking malicious user activities","type":"connector","connector_type_id":".webhook","config":{"url":"https://siem.example.com/api/user-alerts","method":"post"}}
+{"id":"connector-015","name":"{{rule.name}}","description":"Generic rule-based connector","type":"connector","connector_type_id":".email","config":{"from":"noreply@security.example.com","to":["soc-team@example.com"]}}

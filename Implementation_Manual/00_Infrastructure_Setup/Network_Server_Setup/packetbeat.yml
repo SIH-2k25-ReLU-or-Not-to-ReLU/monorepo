@@ -1,0 +1,43 @@
+# ================= Packetbeat Configuration =================
+
+# ----------------- Network Interface -----------------
+packetbeat.interfaces.device: any
+packetbeat.interfaces.type: af_packet
+
+# ----------------- Flows (Critical for Exfiltration) -----------------
+packetbeat.flows:
+  timeout: 30s
+  period: 10s
+  enabled: true
+
+# ----------------- Protocols to Monitor -----------------
+packetbeat.protocols:
+  # DNS (Phase 7 & 8: C2 & Tunneling)
+  - type: dns
+    ports: [53]
+    include_authorities: true
+    include_additionals: true
+
+  # HTTP (Phase 1, 7, 8: Web Recon, C2, Uploads)
+  - type: http
+    ports: [80, 8080, 8000, 5000, 8002]
+    send_all_headers: true # Necessary to see User-Agent (Nmap/Nikto)
+    include_body_for: ["text/html", "application/json"]
+
+  # ICMP (Phase 1: Ping Sweeps)
+  - type: icmp
+    enabled: true
+
+  # TLS (Phase 7: C2 Handshakes)
+  - type: tls
+    ports: [443, 993, 995]
+
+# ----------------- Output -----------------
+output.logstash:
+  # CHANGE THIS to your ELK Server IP if running on a different machine
+  hosts: ["host.docker.internal:5044"]
+
+# ----------------- Processors -----------------
+processors:
+  - add_host_metadata: ~
+  - add_docker_metadata: ~

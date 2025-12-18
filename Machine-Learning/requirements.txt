@@ -1,0 +1,17 @@
+# Core Dependencies
+numpy>=1.21.0,<2.0.0
+pandas>=1.3.0,<2.0.0
+
+# Deep Reinforcement Learning
+stable-baselines3>=2.0.0,<3.0.0
+gym>=0.21.0,<0.27.0
+torch>=1.10.0,<2.0.0
+
+# Explainable AI
+shap>=0.41.0,<0.43.0
+
+# Elasticsearch Integration
+elasticsearch>=8.0.0,<9.0.0
+
+# Utilities
+python-dateutil>=2.8.2

@@ -1,0 +1,29 @@
+{
+  "@timestamp": "{{date}}",
+  "event": {
+    "action": "indexed",
+    "kind": "alert",
+    "category": "intrusion_detection",
+    "severity": 3,
+    "outcome": "success"
+  },
+  "rule": {
+    "id": "{{rule.id}}",
+    "name": "{{rule.name}}",
+    "type": "query",
+    "uuid": "{{rule.uuid}}"
+  },
+  "source": {
+    "ip": "{{context.hits.0._source.source.ip}}"
+  },
+  "destination": {
+    "ip": "{{context.hits.0._source.destination.ip}}"
+  },
+  "alert": {
+    "type": "ICMP_FLOOD/SWEEP_DETECTED",
+    "count_breached": "{{context.value}}",
+    "time_window": "1 minute",
+    "message": "Security Alert: High volume of ICMP packets ({{context.value}}) detected from {{context.hits.0._source.source.ip}} targeting {{context.hits.0._source.destination.ip}}. Threshold exceeded.",
+    "raw_count": "{{context.value}}"
+  }
+}

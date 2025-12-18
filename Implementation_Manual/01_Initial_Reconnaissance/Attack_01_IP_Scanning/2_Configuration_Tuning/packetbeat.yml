@@ -1,0 +1,9 @@
+# ==========================================
+# Packetbeat ICMP Configuration for Ping Sweeps
+# ==========================================
+
+packetbeat.protocols:
+  - type: icmp
+    # Enable ICMP monitoring
+    enabled: true
+

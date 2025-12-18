@@ -1,0 +1,13 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "query_string": {
+            "query": "user_agent.original: (Nessus OR Nikto OR Sqlmap OR Nmap)"
+          }
+        }
+      ]
+    }
+  }
+}

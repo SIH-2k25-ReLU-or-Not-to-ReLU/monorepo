@@ -1,0 +1,16 @@
+version: '3.7'
+
+services:
+  packetbeat:
+    image: docker.elastic.co/beats/packetbeat:8.11.1
+    container_name: packetbeat_sensor
+    user: root  # Must run as root to capture packets
+    cap_add:
+      - NET_ADMIN  # Grants permission to sniff network
+      - NET_RAW
+    network_mode: host  # CRITICAL: Attaches directly to the host network stack
+    volumes:
+      - ./packetbeat.yml:/usr/share/packetbeat/packetbeat.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro  # To see other docker containers
+    command: packetbeat -e -E output.logstash.hosts=["localhost:5044"] -E setup.kibana.host=localhost:5601
+    restart: always

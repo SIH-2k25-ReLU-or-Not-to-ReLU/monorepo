@@ -1,0 +1,20 @@
+{
+  "@timestamp": "{{context.date}}",
+  "rule": {
+    "name": "{{rule.name}}",
+    "id": "{{rule.id}}",
+    "reference_url": "{{kibana.alert.url}}",
+    "severity": "{{rule.severity}}",
+    "mitre_technique": "T1595.002"
+  },
+  "attacker": {
+    "source_ip": "{{context.source_ip}}",
+    "user_agent_signature": "{{context.http_user_agent_original}}"
+  },
+  "event": {
+    "category": "intrusion_detection",
+    "type": "alert",
+    "kind": "alert",
+    "action": "vulnerability_scanner_detected"
+  }
+}

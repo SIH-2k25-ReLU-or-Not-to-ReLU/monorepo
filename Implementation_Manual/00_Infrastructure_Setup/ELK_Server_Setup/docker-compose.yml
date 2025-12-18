@@ -1,0 +1,52 @@
+version: '3.7'
+
+services:
+  # 1. The Database (Elasticsearch)
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.1
+    container_name: el_server
+    environment:
+      - node.name=el_server
+      - cluster.name=ntro-hackathon-cluster
+      - discovery.type=single-node
+      - "ES_JAVA_OPTS=-Xms1g -Xmx1g"  # Limit RAM usage to 1GB
+      - xpack.security.enabled=false   # DISABLE SECURITY for Hackathon
+      - xpack.security.enrollment.enabled=false
+    ports:
+      - "9200:9200"
+    networks:
+      - elk
+
+  # 2. The Pipeline (Logstash)
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.11.1
+    container_name: ls_pipeline
+    volumes:
+      - ./logstash.conf:/usr/share/logstash/pipeline/logstash.conf
+    ports:
+      - "5044:5044"  # Beats input
+      - "5000:5000"  # TCP input (optional)
+    environment:
+      - "LS_JAVA_OPTS=-Xmx512m -Xms512m"
+    networks:
+      - elk
+    depends_on:
+      - elasticsearch
+
+  # 3. The Dashboard (Kibana)
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.11.1
+    container_name: kb_dashboard
+    ports:
+      - "5601:5601"
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - xpack.security.enabled=false
+    networks:
+      - elk
+    depends_on:
+      - elasticsearch
+
+networks:
+  elk:
+    driver: bridge
